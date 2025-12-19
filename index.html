@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peaceful Village - For Tharahh Mahh</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 50%, #ffecd2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,182,193,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .content {
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            text-align: center;
+            color: #d97777;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #9b6b6b;
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .village-scene {
+            text-align: center;
+            font-size: 3em;
+            margin: 20px 0;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .section {
+            background: rgba(255, 240, 245, 0.7);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 20px 0;
+            border: 2px solid rgba(217, 119, 119, 0.3);
+        }
+
+        .section-title {
+            color: #d97777;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quote-box {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 5px solid #ff9a9e;
+            font-size: 1.1em;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .breathing-circle {
+            width: 200px;
+            height: 200px;
+            margin: 30px auto;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            color: white;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .breathing-circle.breathe-in {
+            animation: breatheIn 4s ease-in-out;
+        }
+
+        .breathing-circle.breathe-out {
+            animation: breatheOut 4s ease-in-out;
+        }
+
+        @keyframes breatheIn {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.5); }
+        }
+
+        @keyframes breatheOut {
+            0% { transform: scale(1.5); }
+            100% { transform: scale(1); }
+        }
+
+        button {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            font-family: 'Georgia', serif;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(0,0,0,0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .message-box {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            padding: 20px;
+            border-radius: 15px;
+            font-size: 1.2em;
+            color: #6c5353;
+            text-align: center;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .special-message {
+            background: linear-gradient(135deg, rgba(255, 240, 245, 0.5) 0%, rgba(254, 207, 239, 0.3) 100%);
+            padding: 15px 20px;
+            border-radius: 12px;
+            text-align: center;
+            margin: 15px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border: 1px solid rgba(255, 182, 193, 0.2);
+        }
+
+        .main-text {
+            font-size: 0.9em;
+            color: #b8858b;
+            font-weight: normal;
+            margin: 8px 0;
+            line-height: 1.4;
+        }
+
+        .emoji-row {
+            font-size: 1em;
+            margin: 8px 0;
+            letter-spacing: 5px;
+            opacity: 0.7;
+        }
+
+        .sub-text {
+            font-size: 0.85em;
+            color: #a88891;
+            font-style: italic;
+            margin-top: 8px;
+            opacity: 0.8;
+        }
+
+        .song-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .song-item {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: #555;
+            padding: 15px 20px;
+            border-radius: 15px;
+            font-size: 1em;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .song-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .animals {
+            font-size: 2em;
+            text-align: center;
+            margin: 15px 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .animal {
+            display: inline-block;
+            animation: bounce 2s ease-in-out infinite;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .animal:hover {
+            transform: scale(1.3);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .animal:nth-child(2) {
+            animation-delay: 0.3s;
+        }
+
+        .animal:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+
+        .animal:nth-child(4) {
+            animation-delay: 0.9s;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="content">
+            <h1>🌾 Peaceful Village 🌾</h1>
+            <p class="subtitle">A calm space just for you, tharahh mahh 💕</p>
+
+            <div class="village-scene">
+                🏡 🌳 🌻 ☀️
+            </div>
+
+            <div class="message-box" id="dailyMessage">
+                Welcome, tharahh mahh! I hope you're smiling today 💕
+            </div>
+
+            <div class="animals">
+                <span class="animal" title="Friendly cow">🐄</span>
+                <span class="animal" title="Cute cat">🐱</span>
+                <span class="animal" title="Loyal dog">🐕</span>
+                <span class="animal" title="Peaceful cow">🐮</span>
+            </div>
+
+            <div class="section">
+                <div class="section-title">
+                    📖 Your Reading Corner
+                </div>
+                <p style="text-align: center; color: #888; margin-bottom: 15px; line-height: 1.6;">
+                    Which book are you reading now, tharahh mahh? Did you like it? 💕
+                </p>
+                <textarea id="bookInput" placeholder="Tell me about your current book, tharahh mahh... 📚" style="width: 100%; min-height: 100px; padding: 15px; border-radius: 12px; border: 2px solid rgba(217, 119, 119, 0.3); font-family: 'Georgia', serif; font-size: 1em; resize: vertical; background: white;"></textarea>
+                <p style="margin-top: 15px; color: #d97777; text-align: center; line-height: 1.6; font-style: italic;">
+                    Mahhh olunga read pananuh ok vah 📖✨ Adhan namakuh happiness ok vahhh tharahh mahhhhh 💗🧚
+                </p>
+            </div>
+
+            <div class="section">
+                <div class="section-title">
+                    🎬 Your Movie Time
+                </div>
+                <p style="text-align: center; color: #888; margin-bottom: 15px; line-height: 1.6;">
+                    What movie are you watching now, tharahh mahh? 🍿
+                </p>
+                <textarea id="movieInput" placeholder="Share about your current movie, tharahh mahh... 🎥" style="width: 100%; min-height: 100px; padding: 15px; border-radius: 12px; border: 2px solid rgba(217, 119, 119, 0.3); font-family: 'Georgia', serif; font-size: 1em; resize: vertical; background: white;"></textarea>
+                <p style="margin-top: 15px; color: #d97777; text-align: center; line-height: 1.6; font-style: italic;">
+                    Mahh pathutuh yenta padohh yepdi irunnchuu nuhhh solugah ok vahhh 🎬💕🧚✨
+                </p>
+            </div>
+
+            <div class="section">
+                <div class="section-title">
+                    💭 Idha Kelunga Tharahh Mahhh 🧚
+                </div>
+                <div class="quote-box" id="quoteDisplay">
+                    Click below for a gentle reminder, tharahh mahh ✨
+                </div>
+                <div class="button-group">
+                    <button onclick="showQuote()">New Quote 🌸</button>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">
+                    🫁 Breathe with Me
+                </div>
+                <p style="text-align: center; color: #888; margin-bottom: 15px;">
+                    Let's take a moment together, tharahh mahh 🌸
+                </p>
+                <div class="breathing-circle" id="breathingCircle">
+                    Ready
+                </div>
+                <div class="button-group">
+                    <button onclick="startBreathing()">Start Breathing 🌬️</button>
+                    <button onclick="stopBreathing()">Pause ⏸️</button>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">
+                    🎵 Songs to Calm Your Heart
+                </div>
+                <p style="text-align: center; color: #888; margin-bottom: 20px; line-height: 1.6;">
+                    Yepo la ungalukuh yela heavy ah theridho apo la eyes close pantuh ungaluku pidicha songs kelunga thara aka therapistttt mahhh 🧚💗🧡♾️. You deserve every good things in the worlddd mahhhhhhhh 💕
+                </p>
+                <div class="song-list">
+                    <div class="song-item">🎵 Nilaave Vaa - Ilaiyaraaja, S. P. Balasubrahmanyam</div>
+                    <div class="song-item">🎵 Pirai Thedum - Saindhavi, G. V. Prakash</div>
+                    <div class="song-item">🎵 Melliname - Harish Raghavendra</div>
+                    <div class="song-item">🎵 Ayyayo - G. V. Prakash, S. P. Balasubrahmanyam</div>
+                    <div class="song-item">🎵 Sirukki Vaasam - Santhosh Narayanan, Anand Aravindakshan</div>
+                    <div class="song-item">🎵 Mazhai Vara Pogudhae - Harris Jayaraj, Karthik, Emcee Jesz</div>
+                    <div class="song-item">🎵 Dhinam Dhinamum - Ilaiyaraaja, Ananya Bhat</div>
+                    <div class="song-item">🎵 Idhayam - From "Once More" - Hesham Abdul Wahab, Vineeth Sreenivasan</div>
+                    <div class="song-item">🎵 Po Nee Po - The Pain of Love - Anirudh Ravichander, Mohit Chauhan</div>
+                    <div class="song-item">🎵 Ilamai Ennum Poonkaatru - S. P. Balasubrahmanyam</div>
+                    <div class="song-item">🎵 Kalyaana Maalai - S. P. Balasubrahmanyam</div>
+                    <div class="song-item">🎵 Mandram Vandha - S. P. Balasubrahmanyam</div>
+                    <div class="song-item">🎵 Koondu Kulla - S. P. Balasubrahmanyam, S. Janaki</div>
+                </div>
+                <p style="margin-top: 20px; color: #d97777; font-size: 0.95em; text-align: center; font-style: italic;">
+                    ✨ Take your time with each one, tharahh mahh. There's no rush 🌸
+                </p>
+            </div>
+
+            <div class="special-message">
+                <p class="main-text">Your Mithuu aka Spiderman is always there for you</p>
+                <div class="emoji-row">
+                    ∞ 🧡 💪 🦸 👼 🧚 ✨ 🥷
+                </div>
+                <p class="sub-text">No matter what, tharahh mahh, you're never alone, you are always my therapist , thara mah,guardian angel marakakudahuuuuu🦸🏻🥷 💕</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const quotes = [
+            "You're doing better than you think, tharahh mahh. Take a deep breath and trust yourself 💕",
+            "Bad days are just clouds passing by, tharahh mahh. The sun is still there, waiting for you 🌤️",
+            "Your feelings are valid, tharahh mahh. It's okay to not be okay sometimes. I'm here with you 🤗",
+            "Remember, tharahh mahh, even the darkest night will end and the sun will rise 🌅",
+            "You've survived every bad day so far, tharahh mahh. This one is no different. You're stronger than you know 💪",
+            "Take it one breath at a time, tharahh mahh. You don't have to figure everything out right now 🌸",
+            "It's okay to rest, tharahh mahh. You don't always have to be strong. Let yourself just be 🦋",
+            "You are loved, tharahh mahh. Even on days when you don't feel it, you are so deeply loved 💝",
+            "This too shall pass, tharahh mahh. Hold on, better days are coming your way 🌈",
+            "Be gentle with yourself, tharahh mahh. You're doing the best you can, and that's enough 🌺"
+        ];
+
+        const dailyMessages = [
+            "Your smile lights up everything around you, tharahh mahh! Never forget how beautiful it is 🌟💕 Keep reading, dear bibliophile, and enjoying those movie marathons - your love for stories makes the world richer 📚🎬✨",
+            "That gorgeous smile of yours, tharahh mahh - it's like sunshine breaking through clouds ☀️✨ The world needs readers and movie lovers like you, beautiful bibliophile 📖🎥💗",
+            "Welcome back, tharahh mahh! The world is brighter when you smile 😊💗 Every page you read and every film you watch adds magic to this world, dear bookworm 🌸📚🎬",
+            "Hello beautiful soul, tharahh mahh! Your smile has the power to heal hearts 🌸💕 Your reading journey and those cozy movie hours matter more than you know, lovely bibliophile ✨📖🎥",
+            "Hey tharahh mahh! Your smile is one of the most precious things in this world 🥰✨ And so is your passion for books and cinema - never stop exploring those stories, dear bibliophile 📚🎬💕",
+            "Welcome, tharahh mahh! That radiant smile deserves to be seen today 🌺💖 The world is better because bibliophiles and film enthusiasts like you exist and cherish stories 📖🎥🌟",
+            "Hi tharahh mahh! Your smile could light up the darkest days 🌟😊 Keep turning those pages and watching those films, beautiful bibliophile - your love for stories inspires others 📚🎬💫",
+            "Greetings, lovely tharahh mahh! That beautiful smile is your superpower 💫💕 Your love for books and movies? That's your gift to the world, dear bibliophile 📖🎥✨",
+            "Welcome, tharahh mahh! You're incredibly beautiful inside and out 🦋✨ Your reading and movie-watching hours matter - every story you experience makes you wiser, sweet bibliophile and cinephile 📚🎬💗"
+        ];
+
+        let breathingInterval;
+        let isBreathing = false;
+
+        function showRandomMessage() {
+            const messageBox = document.getElementById('dailyMessage');
+            const randomMessage = dailyMessages[Math.floor(Math.random() * dailyMessages.length)];
+            messageBox.textContent = randomMessage;
+        }
+
+        function showQuote() {
+            const quoteDisplay = document.getElementById('quoteDisplay');
+            const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+            quoteDisplay.textContent = randomQuote;
+        }
+
+        function startBreathing() {
+            if (isBreathing) return;
+            
+            isBreathing = true;
+            const circle = document.getElementById('breathingCircle');
+            let isInhale = true;
+
+            function breatheCycle() {
+                if (!isBreathing) return;
+
+                if (isInhale) {
+                    circle.textContent = 'Breathe In';
+                    circle.className = 'breathing-circle breathe-in';
+                } else {
+                    circle.textContent = 'Breathe Out';
+                    circle.className = 'breathing-circle breathe-out';
+                }
+
+                isInhale = !isInhale;
+            }
+
+            breatheCycle();
+            breathingInterval = setInterval(breatheCycle, 4000);
+        }
+
+        function stopBreathing() {
+            isBreathing = false;
+            clearInterval(breathingInterval);
+            const circle = document.getElementById('breathingCircle');
+            circle.className = 'breathing-circle';
+            circle.textContent = 'Paused';
+            
+            setTimeout(() => {
+                circle.textContent = 'Ready';
+            }, 1000);
+        }
+
+        // Show random message on load
+        window.onload = function() {
+            showRandomMessage();
+        };
+    </script>
+</body>
+</html>
